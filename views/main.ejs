@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>All Chats mini whatsapp</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>All Chats</h1>
+  <div class="chat-container">
+    <% for(let chat of chats) { %>
+      <div class="box">
+        <strong>From:</strong><%= chat.from %><br> 
+        <div class="msg">      
+        <strong>Message:</strong><%= chat.msg %><br> 
+        <form action="/chats/<%= chat._id %>/edit" method="get">
+          <button id="edit">Edit Message</button>
+          </form>
+           <form method="post" action="/chats/<%= chat._id %>?_method=DELETE" >
+          <button id="delete">Delete Message</button>
+          </form>
+         </div>
+        <strong>Receive by:</strong><%= chat.to %> <br>
+        <strong>Created_at:</strong><%= chat.create_at.toLocaleString() %> <br>
+        <hr>
+      </div>
+      
+    <% } %>
+  </div>
+  <form action="chats/new" method="get">
+        <button > add new message</button>
+   </form>
+</body>
+</html>
